@@ -1,0 +1,133 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import DonateBanner from "../components/DonateBanner.astro";
+import { coaches } from "../data/site";
+
+const pillars = [
+  {
+    title: "Tennis programme",
+    text: "An annual technical and tactical development programme tailored to each player's competitive calendar, game style, physical, medical and nutritional requirements. Players are profiled and goals are set for 3, 6 and 9-month periods.",
+  },
+  {
+    title: "Fitness programme",
+    text: "An annual fitness programme designed around each player's physical profile, medical status and competitive schedule. Physical development is based on biological age, not chronological age.",
+  },
+  {
+    title: "Psychological skills",
+    text: "Sessions designed to deal with the specific issues professional tennis players encounter, tailored to individual needs.",
+  },
+  {
+    title: "Competition programme",
+    text: "An annual competition programme built around national and international events — Davis Cup, Fed Cup, ITF juniors, ATP and WTA events. We believe it's vital that a player's coach is with them during real competition.",
+  },
+];
+---
+
+<Base
+  title="The Academy — High Performance Tennis in Cape Town"
+  description="A high performance tennis centre for junior and professional players at Sea Point Tennis Club, Bantry Bay, Cape Town."
+>
+  <section class="relative isolate overflow-hidden">
+    <img src="/images/site/group-court.jpg" alt="Academy players on court" class="absolute inset-0 -z-10 h-full w-full object-cover" />
+    <div class="absolute inset-0 -z-10 bg-slate-950/70"></div>
+    <div class="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32">
+      <div class="max-w-2xl text-white">
+        <p class="font-semibold uppercase tracking-widest text-ball-300">The Academy</p>
+        <h1 class="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+          High performance, six days a week
+        </h1>
+        <p class="mt-6 text-lg leading-relaxed text-slate-200">
+          The Anthony Harris Tennis Academy is a high performance centre for junior and professional
+          players — a full-day intensive programme run six days a week, focused solely on producing
+          future tennis champions.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Section eyebrow="Who we are" title="More than a tennis academy">
+    <div class="mt-8 max-w-3xl space-y-5 text-lg leading-relaxed text-slate-600">
+      <p>
+        AHTA is a multi-cultural, educational and sports organisation that promotes the social,
+        psychological and physical development of children and teaches important life skills through
+        sport.
+      </p>
+      <p>
+        Our players develop to their full potential with the goal of becoming world class tennis
+        champions, representing their country in international competition at all levels. Our home,
+        Sea Point Tennis Club, includes three hard courts and a clay court — essential preparation
+        for international events.
+      </p>
+    </div>
+  </Section>
+
+  <!-- Programme pillars -->
+  <section class="bg-slate-50 py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <p class="text-sm font-bold uppercase tracking-widest text-court-600">The programme</p>
+        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+          A complete pathway for competing players
+        </h2>
+        <p class="mt-4 text-lg text-slate-600">
+          For competing professionals and aspiring professionals from age 7+. Every player has a
+          personalised programme with dedicated coaches using the latest techniques and technology.
+        </p>
+      </div>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2">
+        {
+          pillars.map((p) => (
+            <div class="reveal rounded-2xl bg-white p-7 shadow-sm">
+              <h3 class="font-display text-xl font-bold text-court-900">{p.title}</h3>
+              <p class="mt-3 leading-relaxed text-slate-600">{p.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="bg-court-950 py-16 text-white sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <p class="text-sm font-bold uppercase tracking-widest text-ball-300">Track record</p>
+        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+          149 international titles since 2014
+        </h2>
+      </div>
+      <div class="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
+        <div class="reveal"><p class="font-display text-4xl font-extrabold text-ball-300">3</p><p class="mt-1 text-sm text-court-100">ATP Challenger singles</p></div>
+        <div class="reveal"><p class="font-display text-4xl font-extrabold text-ball-300">4</p><p class="mt-1 text-sm text-court-100">ATP Challenger doubles</p></div>
+        <div class="reveal"><p class="font-display text-4xl font-extrabold text-ball-300">17</p><p class="mt-1 text-sm text-court-100">ITF Pro Circuit singles</p></div>
+        <div class="reveal"><p class="font-display text-4xl font-extrabold text-ball-300">5</p><p class="mt-1 text-sm text-court-100">ITF Pro Circuit doubles</p></div>
+        <div class="reveal"><p class="font-display text-4xl font-extrabold text-ball-300">47</p><p class="mt-1 text-sm text-court-100">ITF Junior singles</p></div>
+        <div class="reveal"><p class="font-display text-4xl font-extrabold text-ball-300">72</p><p class="mt-1 text-sm text-court-100">ITF Junior doubles</p></div>
+      </div>
+      <p class="mt-8 text-sm text-court-200">As at June 2023.</p>
+    </div>
+  </section>
+
+  <!-- Coaches -->
+  <Section eyebrow="Our family" title="Meet the coaches">
+    <div class="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+      {
+        coaches.map((c) => (
+          <figure class="reveal overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <img src={c.img} alt={c.name} class="aspect-[3/4] w-full object-cover object-top" loading="lazy" />
+            <figcaption class="p-4">
+              <p class="font-display font-bold text-slate-900">{c.name}</p>
+              <p class="text-sm text-slate-500">{c.role}</p>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </Section>
+
+  <DonateBanner
+    heading="Fund the next generation"
+    text="The kids in this programme are funded by donors through the MATCH Foundation. Help us keep them on court."
+  />
+</Base>

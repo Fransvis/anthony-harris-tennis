@@ -1,0 +1,78 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import DonateBanner from "../components/DonateBanner.astro";
+import { site } from "../data/site";
+---
+
+<Base
+  title="Court Rentals — Sea Point Tennis Club, Cape Town"
+  description="Rent a hard court (R250/hr) or clay court (R550/hr) at Sea Point Tennis Club, Bantry Bay — Cape Town's most wind-free tennis venue."
+>
+  <section class="relative isolate overflow-hidden">
+    <img src="/images/site/hero-courts.jpg" alt="Sea Point Tennis Club courts" class="absolute inset-0 -z-10 h-full w-full object-cover" />
+    <div class="absolute inset-0 -z-10 bg-slate-950/65"></div>
+    <div class="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32">
+      <div class="max-w-2xl text-white">
+        <p class="font-semibold uppercase tracking-widest text-ball-300">Sea Point Tennis Club</p>
+        <h1 class="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Rent a court</h1>
+        <p class="mt-6 text-lg leading-relaxed text-slate-200">
+          Three floodlit hard courts and a clay court in the most wind-free tennis environment in
+          Cape Town. Every rental supports the club that hosts the Academy's development kids.
+        </p>
+        <a
+          href={site.bookingUrl}
+          target="_blank" rel="noopener"
+          class="mt-8 inline-block rounded-full bg-amber-400 px-7 py-3.5 font-bold text-slate-900 shadow-lg transition-colors hover:bg-amber-300"
+        >
+          Book a court online
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Section eyebrow="Rates" title="Rental prices per hour">
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="reveal rounded-2xl border border-slate-200 p-7">
+        <p class="text-sm font-bold uppercase tracking-wider text-court-600">Hard courts</p>
+        <p class="mt-2 font-display text-4xl font-extrabold">R250</p>
+        <p class="mt-1 text-sm text-slate-500">per court, per hour</p>
+        <p class="mt-4 text-sm text-slate-600">Three blue hard courts, floodlit for evening play.</p>
+      </div>
+      <div class="rounded-2xl border-2 border-court-600 bg-court-50 p-7">
+        <p class="text-sm font-bold uppercase tracking-wider text-court-700">Clay court</p>
+        <p class="mt-2 font-display text-4xl font-extrabold">R550</p>
+        <p class="mt-1 text-sm text-slate-500">per court, per hour</p>
+        <p class="mt-4 text-sm text-slate-600">One of Cape Town's only clay courts — a rare surface for match preparation.</p>
+      </div>
+      <div class="reveal rounded-2xl border border-slate-200 p-7">
+        <p class="text-sm font-bold uppercase tracking-wider text-court-600">Shoots &amp; events</p>
+        <p class="mt-2 font-display text-4xl font-extrabold">On request</p>
+        <p class="mt-4 text-sm text-slate-600">
+          Courts and clubhouse available to rent for shoots and events.
+          <a class="font-semibold text-court-700 hover:underline" href="/contact">Contact us</a> for rates.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10 rounded-2xl bg-slate-50 p-7">
+      <h3 class="font-display text-lg font-bold">The clubhouse</h3>
+      <p class="mt-2 max-w-3xl text-slate-600">
+        Change rooms and shower facilities, snacks and drinks — plus the best seat in the house to
+        watch the Academy players in action. Visitors are requested to sign in before play.
+      </p>
+      <a
+        href={site.bookingUrl}
+        target="_blank" rel="noopener"
+        class="mt-6 inline-block rounded-full bg-court-700 px-7 py-3.5 font-bold text-white transition-colors hover:bg-court-800"
+      >
+        Book on Book 'n Play
+      </a>
+    </div>
+  </Section>
+
+  <DonateBanner
+    heading="Renting a court helps keep the club alive"
+    text="The Trustees of Sea Point Tennis Club have devoted the club to the tennis development of our youth. Your booking supports that mission."
+  />
+</Base>

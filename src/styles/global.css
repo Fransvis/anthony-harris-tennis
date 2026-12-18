@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Archivo", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-court-50: #eff8ff;
+  --color-court-100: #dbeffe;
+  --color-court-200: #bfe5fe;
+  --color-court-300: #93d7fd;
+  --color-court-400: #60c0fa;
+  --color-court-500: #3ba1f6;
+  --color-court-600: #2583eb;
+  --color-court-700: #1d6bd8;
+  --color-court-800: #1e57af;
+  --color-court-900: #1e4b8c;
+  --color-court-950: #172f56;
+
+  --color-ball-300: #d9f24f;
+  --color-ball-400: #c8e832;
+  --color-ball-500: #b4d41f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-slate-800 antialiased;
+}
+
+::selection {
+  background: var(--color-ball-300);
+  color: var(--color-court-950);
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Titles ticker */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 36s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

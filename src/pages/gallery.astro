@@ -1,0 +1,80 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import { site } from "../data/site";
+
+const photos = [
+  { src: "/images/site/hero-courts.jpg", alt: "Sea Point Tennis Club courts" },
+  { src: "/images/site/kid-action-1.jpg", alt: "Junior player in action" },
+  { src: "/images/site/group-kids.jpg", alt: "Academy kids in MATCH hoodies" },
+  { src: "/images/site/champ-lloyd-usopen.jpg", alt: "Lloyd Harris at the US Open" },
+  { src: "/images/site/kid-trophy.jpg", alt: "Junior player with a trophy" },
+  { src: "/images/site/courts-pano.jpg", alt: "Courts panorama" },
+  { src: "/images/site/kid-action-2.jpg", alt: "Junior player mid-match" },
+  { src: "/images/site/autograph.jpg", alt: "Academy player signing autographs" },
+  { src: "/images/site/champ-valeria.jpg", alt: "Valeria Bhunu in competition" },
+  { src: "/images/site/kid-closeup.jpg", alt: "Junior forehand close-up" },
+  { src: "/images/site/kid-action-3.jpg", alt: "Junior player serving" },
+  { src: "/images/site/group-court.jpg", alt: "Academy group on court" },
+  { src: "/images/site/kid-daviscup.jpg", alt: "Junior at a Davis Cup event" },
+  { src: "/images/site/champ-lloyd-dubai.jpg", alt: "Lloyd Harris in Dubai" },
+  { src: "/images/site/kid-action-5.jpg", alt: "Junior backhand" },
+  { src: "/images/site/champ-valeria-trophy.jpg", alt: "Valeria Bhunu with trophies" },
+  { src: "/images/site/kid-action-6.jpg", alt: "Junior player mid-air" },
+  { src: "/images/site/player-3.jpg", alt: "Player competing at Stellenbosch" },
+];
+---
+
+<Base title="Gallery — Anthony Harris Tennis Academy" description="Photos from the Anthony Harris Tennis Academy and Sea Point Tennis Club.">
+  <Section eyebrow="Gallery" title="Life at the Academy" intro={`Tap any photo to enlarge. More on our Facebook pages.`}>
+    <div class="mt-10 columns-2 gap-4 space-y-4 md:columns-3">
+      {
+        photos.map((p, i) => (
+          <button
+            type="button"
+            class="gallery-img block w-full cursor-zoom-in overflow-hidden rounded-xl"
+            data-src={p.src}
+            data-alt={p.alt}
+          >
+            <img src={p.src} alt={p.alt} loading="lazy" class="w-full object-cover transition-transform duration-500 hover:scale-[1.03]" />
+          </button>
+        ))
+      }
+    </div>
+    <div class="mt-10 flex flex-wrap gap-4">
+      <a href={site.facebook.academy} target="_blank" rel="noopener" class="rounded-full bg-court-700 px-6 py-3 font-semibold text-white hover:bg-court-800">
+        AHTA on Facebook
+      </a>
+      <a href={site.facebook.match} target="_blank" rel="noopener" class="rounded-full border-2 border-court-700 px-6 py-3 font-semibold text-court-800 hover:bg-court-50">
+        MATCH on Facebook
+      </a>
+    </div>
+  </Section>
+
+  <dialog id="lightbox" class="fixed inset-0 m-auto h-fit max-h-[90vh] w-[92vw] max-w-4xl rounded-2xl bg-transparent p-0 backdrop:bg-slate-950/85">
+    <img id="lightbox-img" src="" alt="" class="max-h-[85vh] w-full rounded-2xl object-contain" />
+    <button
+      id="lightbox-close"
+      aria-label="Close"
+      class="absolute -right-2 -top-2 flex h-10 w-10 items-center justify-center rounded-full bg-white text-xl font-bold text-slate-900 shadow-lg"
+    >
+      ✕
+    </button>
+  </dialog>
+
+  <script>
+    const dialog = document.getElementById("lightbox") as HTMLDialogElement;
+    const lbImg = document.getElementById("lightbox-img") as HTMLImageElement;
+    document.querySelectorAll(".gallery-img").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        lbImg.src = (btn as HTMLElement).dataset.src!;
+        lbImg.alt = (btn as HTMLElement).dataset.alt!;
+        dialog.showModal();
+      });
+    });
+    document.getElementById("lightbox-close")?.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  </script>
+</Base>

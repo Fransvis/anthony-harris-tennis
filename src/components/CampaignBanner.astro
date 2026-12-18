@@ -1,0 +1,36 @@
+---
+import { site } from "../data/site";
+
+const c = site.campaign;
+if (!c) return;
+const pct = Math.min(100, Math.round((c.raisedZar / c.goalZar) * 100));
+const zar = new Intl.NumberFormat("en-ZA", { style: "currency", currency: "ZAR", maximumFractionDigits: 0 });
+---
+
+<section class="border-y-4 border-amber-400 bg-slate-950 py-10 text-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-widest text-amber-400">Current campaign</p>
+        <h2 class="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">{c.title}</h2>
+        <p class="mt-3 max-w-2xl text-slate-300">{c.description}</p>
+        <div class="mt-6 max-w-xl">
+          <div class="flex justify-between text-sm font-semibold">
+            <span class="text-ball-300">{zar.format(c.raisedZar)} raised</span>
+            <span class="text-slate-400">Goal: {zar.format(c.goalZar)}</span>
+          </div>
+          <div class="mt-2 h-3 overflow-hidden rounded-full bg-white/15">
+            <div class="h-full rounded-full bg-gradient-to-r from-ball-400 to-amber-400" style={`width:${pct}%`}></div>
+          </div>
+          {c.deadline && <p class="mt-2 text-xs text-slate-400">Deadline: {c.deadline}</p>}
+        </div>
+      </div>
+      <a
+        href="/get-involved"
+        class="rounded-full bg-amber-400 px-8 py-4 text-center text-lg font-bold text-slate-900 shadow-lg transition-all hover:-translate-y-0.5 hover:bg-amber-300"
+      >
+        Help fund this
+      </a>
+    </div>
+  </div>
+</section>

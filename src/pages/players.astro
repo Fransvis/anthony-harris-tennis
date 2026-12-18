@@ -1,0 +1,79 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import DonateBanner from "../components/DonateBanner.astro";
+import { site } from "../data/site";
+
+const players = (await getCollection("players")).sort(
+  (a, b) => Number(b.data.featured) - Number(a.data.featured)
+);
+const wa = (name: string) =>
+  `https://wa.me/${site.phone.anthula.whatsapp}?text=${encodeURIComponent(`Hi, I'd like to ask about sponsoring ${name}.`)}`;
+---
+
+<Base
+  title="Our Players — Sponsor a Rising Champion"
+  description="Meet the kids currently funded through the MATCH Development Foundation at the Anthony Harris Tennis Academy."
+>
+  <section class="bg-slate-950 text-white">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
+      <div class="reveal max-w-3xl">
+        <p class="text-sm font-bold uppercase tracking-widest text-ball-300">Our players</p>
+        <h1 class="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+          These are the kids you're backing
+        </h1>
+        <p class="mt-6 text-lg leading-relaxed text-slate-300">
+          Every player below is funded through the MATCH Foundation. Sponsoring one of them means
+          following a real child's journey — tournament by tournament, title by title.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Section eyebrow="The roster" title="Sponsor a player">
+    <div class="mt-10 grid gap-8 md:grid-cols-2">
+      {
+        players.map((p, i) => (
+          <article
+            class="reveal overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+            style={`--reveal-delay:${i * 80}ms`}
+          >
+            {p.data.image && (
+              <img src={p.data.image} alt={p.data.name} class="aspect-[16/10] w-full object-cover object-top" loading="lazy" />
+            )}
+            <div class="p-6">
+              <div class="flex items-baseline justify-between gap-4">
+                <h3 class="font-display text-xl font-bold">{p.data.name}</h3>
+                {p.data.age && <span class="text-sm font-semibold text-slate-500">Age {p.data.age}</span>}
+              </div>
+              <p class="mt-3 text-slate-600">{p.data.summary}</p>
+              <div class="mt-5 flex gap-3">
+                <a
+                  href={wa(p.data.name)}
+                  target="_blank" rel="noopener"
+                  class="rounded-full bg-court-700 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-court-800"
+                >
+                  Ask about {p.data.name.split(" ")[0]}
+                </a>
+                <a
+                  href="/get-involved"
+                  class="rounded-full border-2 border-court-700 px-5 py-2.5 text-sm font-semibold text-court-800 transition-colors hover:bg-court-50"
+                >
+                  Sponsorship options
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <p class="mt-8 text-sm text-slate-500">
+      Player profiles are added by the Foundation as children join the programme.
+      <a class="font-semibold text-court-700 hover:underline" href="/contact">Contact us</a> to hear
+      about the kids currently on court.
+    </p>
+  </Section>
+
+  <DonateBanner />
+</Base>

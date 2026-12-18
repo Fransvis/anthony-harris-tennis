@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import DonateBanner from "../components/DonateBanner.astro";
+
+const lessonCoaches = [
+  { name: "Assy Sebati", tel: "+27794165933", display: "079 416 5933" },
+  { name: "Duane Dowie", tel: "+27685910267", display: "068 591 0267" },
+  { name: "Eitan Adams", tel: "+27729938090", display: "072 993 8090" },
+];
+---
+
+<Base
+  title="Private Tennis Lessons — Sea Point, Cape Town"
+  description="Private tennis lessons with the Anthony Harris Tennis Academy coaching team at Sea Point Tennis Club, Bantry Bay."
+>
+  <Section
+    eyebrow="Private lessons"
+    title="One-on-one with our coaches"
+    intro="Private lessons are arranged directly with the coaches — contact them on the numbers below."
+  >
+    <div class="mt-10 grid gap-6 sm:grid-cols-3">
+      {
+        lessonCoaches.map((c) => (
+          <a href={`tel:${c.tel}`} class="reveal group rounded-2xl border border-slate-200 p-7 text-center transition-shadow hover:shadow-md">
+            <h3 class="font-display text-xl font-bold">{c.name}</h3>
+            <p class="mt-3 text-lg font-semibold text-court-700 group-hover:underline">{c.display}</p>
+            <p class="mt-1 text-xs uppercase tracking-wider text-slate-400">Tap to call</p>
+          </a>
+        ))
+      }
+    </div>
+  </Section>
+
+  <DonateBanner />
+</Base>

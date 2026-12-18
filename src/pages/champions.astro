@@ -1,0 +1,82 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import DonateBanner from "../components/DonateBanner.astro";
+
+const champions = [
+  {
+    name: "Lloyd Harris",
+    img: "/images/site/champ-lloyd-usopen.jpg",
+    detail:
+      "South Africa's leading ATP professional, competing at the US Open, Wimbledon, the Davis Cup and on the ATP Challenger and Pro tours — developed at AHTA from his junior years.",
+  },
+  {
+    name: "Valeria Bhunu",
+    img: "/images/site/champ-valeria.jpg",
+    detail:
+      "Zimbabwe's top women's player — ITF Pro Circuit singles and doubles titles, and Fed Cup (Billie Jean King Cup) representation.",
+  },
+  {
+    name: "Mikaeel Woodman",
+    img: "/images/site/kid-action-4.jpg",
+    detail: "International junior title winner competing on the ITF Junior circuit.",
+  },
+  {
+    name: "Lulu Ntuli",
+    img: "/images/site/player-1.jpg",
+    detail: "International junior title winner competing on the ITF Junior circuit.",
+  },
+];
+---
+
+<Base
+  title="Our Champions — Anthony Harris Tennis Academy"
+  description="Players developed at the Anthony Harris Tennis Academy have won 149 international titles, from ITF juniors to ATP Challenger events."
+>
+  <section class="bg-slate-950 text-white">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
+      <div class="max-w-3xl">
+        <p class="text-sm font-bold uppercase tracking-widest text-ball-300">Our champions</p>
+        <h1 class="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+          Proof the programme works
+        </h1>
+        <p class="mt-6 text-lg leading-relaxed text-slate-300">
+          Since 2014 our players have won 149 international titles — 3 ATP Challenger singles,
+          4 ATP Challenger doubles, 17 ITF Pro Circuit singles, 5 ITF Pro Circuit doubles,
+          47 ITF Junior singles and 72 ITF Junior doubles titles.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Section title="The names behind the numbers">
+    <div class="mt-10 grid gap-8 md:grid-cols-2">
+      {
+        champions.map((c) => (
+          <figure class="reveal overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <img src={c.img} alt={c.name} class="aspect-[4/3] w-full object-cover object-top" loading="lazy" />
+            <figcaption class="p-6">
+              <h3 class="font-display text-xl font-bold">{c.name}</h3>
+              <p class="mt-2 text-slate-600">{c.detail}</p>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </Section>
+
+  <section class="bg-slate-50 py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="grid gap-6 md:grid-cols-3">
+        <img src="/images/site/champ-lloyd-dubai.jpg" alt="Lloyd Harris competing in Dubai" class="reveal rounded-2xl object-cover" loading="lazy" />
+        <img src="/images/site/champ-lloyd-martina.jpg" alt="Lloyd Harris with Martina" class="reveal rounded-2xl object-cover" loading="lazy" />
+        <img src="/images/site/champ-lloyd-trophy.jpg" alt="Lloyd Harris holding a trophy" class="reveal rounded-2xl object-cover" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <DonateBanner
+    heading="The next champion is already on court"
+    text="They're a kid with talent and no funding. Your sponsorship puts a racket in their hand and a coach in their corner."
+  />
+</Base>

@@ -1,0 +1,238 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import DonateBanner from "../components/DonateBanner.astro";
+import { site } from "../data/site";
+
+const costs = site.playerCosts.filter((c) => c.zar > 0);
+const totalCost = costs.reduce((sum, c) => sum + c.zar, 0);
+const zar = new Intl.NumberFormat("en-ZA", { style: "currency", currency: "ZAR", maximumFractionDigits: 0 });
+const reg = site.registration;
+const hasReg = Boolean(reg.npoNumber || reg.pboNumber || reg.section18A);
+
+const faqs = [
+  {
+    q: "How are the kids selected?",
+    a: "The Academy's coaching team identifies young players with real potential — talent, work ethic and competitive drive — who could not otherwise afford high performance training.",
+  },
+  {
+    q: "What does my donation pay for?",
+    a: "Coaching and court time, fitness and physio, tournament entry fees, travel, and equipment — the real costs of competing. Sponsors receive updates on their player's progress.",
+  },
+  {
+    q: "Can I meet the players?",
+    a: "Yes — come down to Sea Point Tennis Club in Bantry Bay and watch a training session. Contact us to arrange a visit.",
+  },
+  {
+    q: "Is my donation tax-deductible?",
+    a: reg.section18A
+      ? "Yes — the Foundation is Section 18A approved, so your donation qualifies for a tax-deductible certificate."
+      : "Ask us — we'll confirm the Foundation's current registration status and provide the details your finance team needs.",
+  },
+];
+---
+
+<Base
+  title="MATCH Development Foundation — Make a Tennis Champion"
+  description="The MATCH Development Foundation funds talented children through the Anthony Harris Tennis Academy's high performance programme."
+>
+  <!-- Hero -->
+  <section class="bg-court-950 text-white">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-widest text-ball-300">MATCH Development Foundation</p>
+        <h1 class="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+          "Make a tennis champion"
+        </h1>
+        <p class="mt-6 text-lg leading-relaxed text-court-100">
+          MATCH gives young, talented players — particularly those from previously disadvantaged
+          backgrounds — a rare and excellent opportunity to enter a high performance programme that
+          supplies the tools and skills to make their dreams a reality.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="/get-involved" class="rounded-full bg-amber-400 px-7 py-3.5 font-bold text-slate-900 shadow-lg transition-colors hover:bg-amber-300">
+            Donate or Sponsor
+          </a>
+          <a
+            href={`https://wa.me/${site.phone.anthula.whatsapp}?text=${encodeURIComponent("Hi Anthula, I'd like to learn more about the MATCH Foundation.")}`}
+            target="_blank" rel="noopener"
+            class="rounded-full border-2 border-white/40 px-7 py-3.5 font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
+          >
+            Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-white p-8">
+        <img src="/images/site/logo-match.jpg" alt="MATCH Development Foundation logo" class="mx-auto w-full max-w-md" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <Section eyebrow="Our story" title="A MATCH made in heaven">
+    <div class="reveal mt-10 grid items-start gap-10 lg:grid-cols-2">
+      <div class="space-y-5 text-lg leading-relaxed text-slate-600">
+        <p>
+          MATCH founder <strong class="text-slate-900">Anthula Markovitz</strong> recognised the
+          need for funding to allow talented children to fulfil their dreams after meeting Anthony
+          Harris and becoming involved with the Academy in 2015. To make it possible, she established
+          the Development Foundation — MATCH.
+        </p>
+        <p>
+          Together, MATCH and the Anthony Harris Tennis Academy develop young players with real
+          potential while building well-rounded athletes — teaching life skills through sport, and
+          giving talented children the tools to achieve excellence on an international level.
+        </p>
+        <p>
+          The partnership aims to provide high quality training to children who would normally never
+          be able to afford it. The result, in Anthula's words, is a
+          <em>"MATCH made in heaven"</em>.
+        </p>
+        <div class="rounded-2xl border-l-4 border-court-600 bg-court-50 p-6">
+          <p class="text-base italic leading-relaxed text-slate-700">
+            "Sport has the power to change the world. It has the power to inspire. It has the power
+            to unite people in a way that little else does. Sport can awaken hope where there was
+            previously only despair."
+          </p>
+          <p class="mt-3 text-sm font-bold uppercase tracking-wider text-court-800">Nelson Mandela</p>
+        </div>
+      </div>
+      <img src="/images/site/group-court.jpg" alt="Academy players and coaches on court" class="w-full rounded-2xl object-cover" />
+    </div>
+  </Section>
+
+  <!-- How it works -->
+  <section class="bg-slate-50 py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <p class="text-sm font-bold uppercase tracking-widest text-court-600">How it works</p>
+        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">Where your support goes</h2>
+      </div>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="reveal rounded-2xl bg-white p-6 shadow-sm">
+          <div class="flex h-11 w-11 items-center justify-center rounded-full bg-court-100 font-display text-lg font-bold text-court-800">1</div>
+          <h3 class="mt-4 font-display text-lg font-bold">Talent identified</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            Young players with real potential are identified by the Academy's coaching team — kids who
+            would otherwise never access high performance training.
+          </p>
+        </div>
+        <div class="reveal rounded-2xl bg-white p-6 shadow-sm">
+          <div class="flex h-11 w-11 items-center justify-center rounded-full bg-court-100 font-display text-lg font-bold text-court-800">2</div>
+          <h3 class="mt-4 font-display text-lg font-bold">Funded by donors</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            Individuals and corporates sponsor coaching, fitness, equipment, tournament entry and
+            travel — the real costs of producing a competitive player.
+          </p>
+        </div>
+        <div class="reveal rounded-2xl bg-white p-6 shadow-sm">
+          <div class="flex h-11 w-11 items-center justify-center rounded-full bg-court-100 font-display text-lg font-bold text-court-800">3</div>
+          <h3 class="mt-4 font-display text-lg font-bold">Full-time training</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            Players join the Academy's full programme, six days a week: tennis, fitness, mental skills,
+            nutrition and competition management.
+          </p>
+        </div>
+        <div class="reveal rounded-2xl bg-white p-6 shadow-sm">
+          <div class="flex h-11 w-11 items-center justify-center rounded-full bg-court-100 font-display text-lg font-bold text-court-800">4</div>
+          <h3 class="mt-4 font-display text-lg font-bold">Champions emerge</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            Players compete locally and internationally — and become role models who inspire the next
+            generation of kids.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cost transparency — renders once real figures are added in src/data/site.ts -->
+  {
+    costs.length > 0 && (
+      <Section eyebrow="Transparency" title="What one funded player costs">
+        <div class="reveal mt-10 grid gap-8 lg:grid-cols-[1fr_auto]">
+          <div class="space-y-3">
+            {costs.map((c) => (
+              <div class="flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white px-5 py-4">
+                <span class="font-medium text-slate-700">{c.label}</span>
+                <span class="font-display font-bold text-court-800">{zar.format(c.zar)}<span class="text-xs font-normal text-slate-400">/mo</span></span>
+              </div>
+            ))}
+          </div>
+          <div class="flex flex-col justify-center rounded-2xl bg-court-950 p-8 text-white lg:w-72">
+            <p class="text-sm font-bold uppercase tracking-widest text-ball-300">Total per player</p>
+            <p class="mt-2 font-display text-5xl font-extrabold">{zar.format(totalCost)}</p>
+            <p class="mt-1 text-sm text-slate-300">per month, all-in</p>
+            <a href="/get-involved" class="mt-6 rounded-full bg-amber-400 px-6 py-3 text-center font-bold text-slate-900 hover:bg-amber-300">
+              Fund a player
+            </a>
+          </div>
+        </div>
+      </Section>
+    )
+  }
+
+  <!-- Governance — renders once registration details are added in src/data/site.ts -->
+  {
+    hasReg && (
+      <section class="border-y border-slate-100 bg-white py-10">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-10 gap-y-3 px-4 text-center sm:px-6">
+          {reg.npoNumber && <p class="text-sm font-semibold text-slate-600">Registered NPO: {reg.npoNumber}</p>}
+          {reg.pboNumber && <p class="text-sm font-semibold text-slate-600">PBO: {reg.pboNumber}</p>}
+          {reg.section18A && (
+            <p class="rounded-full bg-ball-300 px-4 py-1.5 text-sm font-bold text-court-950">
+              Section 18A — donations are tax-deductible
+            </p>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  <!-- FAQ -->
+  <Section eyebrow="Questions" title="What sponsors ask us">
+    <div class="mt-10 grid gap-4 md:grid-cols-2">
+      {
+        faqs.map((f) => (
+          <details class="reveal group rounded-2xl border border-slate-200 bg-white p-6 open:shadow-sm">
+            <summary class="cursor-pointer list-none font-display text-lg font-bold text-slate-900 marker:hidden">
+              <span class="mr-2 text-court-600 transition-transform group-open:rotate-90 inline-block">▸</span>
+              {f.q}
+            </summary>
+            <p class="mt-3 leading-relaxed text-slate-600">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- Contact for donations -->
+  <Section eyebrow="Talk to us" title="Every champion starts with a believer">
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      <a
+        href={`tel:${site.phone.anthula.tel}`}
+        class="reveal group rounded-2xl border border-slate-200 p-6 transition-shadow hover:shadow-md"
+      >
+        <p class="text-sm font-bold uppercase tracking-wider text-court-600">Foundation enquiries</p>
+        <h3 class="mt-2 font-display text-2xl font-bold">Anthula Markovitz</h3>
+        <p class="mt-1 text-lg font-semibold text-court-700 group-hover:underline">{site.phone.anthula.display}</p>
+        <p class="mt-2 text-sm text-slate-500">Founder, MATCH Development Foundation</p>
+      </a>
+      <a
+        href={`tel:${site.phone.anthony.tel}`}
+        class="reveal group rounded-2xl border border-slate-200 p-6 transition-shadow hover:shadow-md"
+      >
+        <p class="text-sm font-bold uppercase tracking-wider text-court-600">Academy enquiries</p>
+        <h3 class="mt-2 font-display text-2xl font-bold">Anthony Harris</h3>
+        <p class="mt-1 text-lg font-semibold text-court-700 group-hover:underline">{site.phone.anthony.display}</p>
+        <p class="mt-2 text-sm text-slate-500">Head Coach, Anthony Harris Tennis Academy</p>
+      </a>
+    </div>
+    <p class="mt-8 text-slate-600">
+      Prefer to write? <a class="font-semibold text-court-700 hover:underline" href="/contact">Send us a message</a>
+      or follow the Foundation on
+      <a class="font-semibold text-court-700 hover:underline" href={site.facebook.match} target="_blank" rel="noopener">Facebook</a>.
+    </p>
+  </Section>
+
+  <DonateBanner />
+</Base>

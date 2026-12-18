@@ -1,0 +1,32 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "news"
+    label: "News"
+    folder: "src/content/news"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Summary", name: "summary", widget: "text", hint: "One or two sentences shown in previews." }
+      - { label: "Photo", name: "image", widget: "image", required: false }
+      - { label: "Story", name: "body", widget: "markdown" }
+
+  - name: "players"
+    label: "Players"
+    folder: "src/content/players"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Player name", name: "name", widget: "string" }
+      - { label: "Age", name: "age", widget: "number", required: false }
+      - { label: "Photo", name: "image", widget: "image", required: false }
+      - { label: "Short summary", name: "summary", widget: "text", hint: "One or two sentences shown on the card." }
+      - { label: "Feature on top of page?", name: "featured", widget: "boolean", default: false }
+      - { label: "Their story", name: "body", widget: "markdown" }

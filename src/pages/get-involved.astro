@@ -1,0 +1,204 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import { site } from "../data/site";
+
+const tiers = [
+  {
+    name: "Ball Kid",
+    amount: "R250",
+    period: "/month",
+    desc: "Keeps one development player stocked with balls, grips and the kit they need to train.",
+    highlight: false,
+  },
+  {
+    name: "Match Player",
+    amount: "R750",
+    period: "/month",
+    desc: "Covers tournament entry fees and local travel so a funded player can actually compete.",
+    highlight: false,
+  },
+  {
+    name: "Champion",
+    amount: "R2,500",
+    period: "/month",
+    desc: "Funds a full seat in the high performance programme — coaching, fitness and competition.",
+    highlight: true,
+  },
+];
+---
+
+<Base
+  title="Get Involved — Donate or Sponsor a Champion"
+  description="Support the MATCH Development Foundation: donate, sponsor a young player, or partner with us as a corporate."
+>
+  <!-- Hero -->
+  <section class="bg-slate-950 text-white">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
+      <div class="reveal max-w-3xl">
+        <p class="text-sm font-bold uppercase tracking-widest text-ball-300">Get involved</p>
+        <h1 class="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-6xl">
+          Invest in the champions of tomorrow
+        </h1>
+        <p class="mt-6 text-lg leading-relaxed text-slate-300">
+          We appeal to both corporates and individuals to share in our passion and help bring the
+          dreams of these children to fruition. Here's how you can help.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sponsor tiers -->
+  <Section eyebrow="Sponsor a player" title="Pick a seat on the bench" intro="Suggested monthly amounts — every contribution counts, and we'll direct it where it's needed most. Sponsors get regular updates on their player's progress.">
+    <div class="mt-10 grid gap-6 lg:grid-cols-3">
+      {
+        tiers.map((t, i) => (
+          <div
+            class:list={[
+              "reveal flex flex-col rounded-2xl p-7",
+              t.highlight
+                ? "border-2 border-ball-400 bg-court-950 text-white shadow-xl"
+                : "border border-slate-200 bg-white",
+            ]}
+            style={`--reveal-delay:${i * 100}ms`}
+          >
+            {t.highlight && (
+              <p class="w-fit rounded-full bg-ball-400 px-3 py-1 text-xs font-bold uppercase tracking-wider text-court-950">
+                Most impact
+              </p>
+            )}
+            <h3 class:list={["mt-3 font-display text-xl font-bold", t.highlight && "text-ball-300"]}>{t.name}</h3>
+            <p class="mt-3">
+              <span class:list={["font-display text-4xl font-extrabold", t.highlight ? "text-white" : "text-court-900"]}>{t.amount}</span>
+              <span class:list={["text-sm", t.highlight ? "text-slate-300" : "text-slate-500"]}>{t.period}</span>
+            </p>
+            <p class:list={["mt-4 flex-1 leading-relaxed", t.highlight ? "text-slate-300" : "text-slate-600"]}>
+              {t.desc}
+            </p>
+            <a
+              href={`https://wa.me/${site.phone.anthula.whatsapp}?text=${encodeURIComponent(`Hi, I'd like to sponsor a player at the "${t.name}" level (${t.amount}${t.period}).`)}`}
+              target="_blank" rel="noopener"
+              class:list={[
+                "mt-6 rounded-full px-6 py-3 text-center font-bold transition-colors",
+                t.highlight
+                  ? "bg-ball-400 text-court-950 hover:bg-ball-300"
+                  : "border-2 border-court-700 text-court-800 hover:bg-court-50",
+              ]}
+            >
+              Become a {t.name}
+            </a>
+          </div>
+        ))
+      }
+    </div>
+    <p class="mt-6 text-sm text-slate-500">
+      Prefer a once-off donation or a different amount? Use the options below — everything helps.
+    </p>
+  </Section>
+
+  <!-- Ways to give -->
+  <section class="bg-slate-50 py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <p class="text-sm font-bold uppercase tracking-widest text-court-600">More ways to help</p>
+        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">Donate or partner with us</h2>
+      </div>
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        <div class="reveal flex flex-col rounded-2xl border border-slate-200 bg-white p-7">
+          <h3 class="font-display text-xl font-bold">Make a donation</h3>
+          <p class="mt-3 flex-1 text-slate-600">
+            A once-off or monthly donation of any size helps fund coaching, equipment, tournament
+            entry fees and travel for our development players.
+          </p>
+          <div class="mt-6 space-y-3">
+            <a
+              href={site.donationUrl}
+              target="_blank" rel="noopener"
+              class="block rounded-full bg-amber-400 px-6 py-3 text-center font-bold text-slate-900 transition-colors hover:bg-amber-300"
+            >
+              Donate online
+            </a>
+            <p class="text-center text-xs text-slate-500">
+              Secure payment · or ask us for EFT / bank details
+            </p>
+          </div>
+        </div>
+        <div class="reveal flex flex-col rounded-2xl border border-slate-200 bg-white p-7" style="--reveal-delay:100ms">
+          <h3 class="font-display text-xl font-bold">Corporate partnership</h3>
+          <p class="mt-3 flex-1 text-slate-600">
+            Put your brand behind South Africa's next champions — court signage, event presence and
+            association with a proven development programme. CSI/SED-friendly.
+          </p>
+          <div class="mt-6">
+            <a
+              href="/contact"
+              class="block rounded-full border-2 border-court-700 px-6 py-3 text-center font-bold text-court-800 transition-colors hover:bg-court-50"
+            >
+              Enquire about partnering
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct contact -->
+  <section class="bg-white py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <h2 class="font-display text-3xl font-bold tracking-tight">Prefer to talk to a person?</h2>
+        <p class="mt-4 text-lg text-slate-600">
+          Call or WhatsApp us directly — we'd love to tell you about the kids and how your support is
+          used.
+        </p>
+        <div class="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+          <a
+            href={`tel:${site.phone.anthula.tel}`}
+            class="rounded-2xl border border-slate-200 bg-white px-8 py-5 transition-shadow hover:shadow-md"
+          >
+            <p class="font-display font-bold">Anthula Markovitz</p>
+            <p class="mt-1 font-semibold text-court-700">{site.phone.anthula.display}</p>
+            <p class="mt-1 text-xs text-slate-500">MATCH Foundation</p>
+          </a>
+          <a
+            href={`tel:${site.phone.anthony.tel}`}
+            class="rounded-2xl border border-slate-200 bg-white px-8 py-5 transition-shadow hover:shadow-md"
+          >
+            <p class="font-display font-bold">Anthony Harris</p>
+            <p class="mt-1 font-semibold text-court-700">{site.phone.anthony.display}</p>
+            <p class="mt-1 text-xs text-slate-500">Anthony Harris Tennis Academy</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Non-financial -->
+  <Section title="Other ways to help">
+    <div class="mt-8 grid gap-6 sm:grid-cols-3">
+      <div class="reveal rounded-2xl border border-slate-200 p-6">
+        <h3 class="font-display text-lg font-bold">Watch them play</h3>
+        <p class="mt-2 text-sm text-slate-600">
+          Come down to Sea Point Tennis Club and watch the Academy players train — bring the family.
+        </p>
+      </div>
+      <div class="reveal rounded-2xl border border-slate-200 p-6" style="--reveal-delay:80ms">
+        <h3 class="font-display text-lg font-bold">Rent a court</h3>
+        <p class="mt-2 text-sm text-slate-600">
+          <a class="font-semibold text-court-700 hover:underline" href="/court-rentals">Court rentals</a> at
+          the club directly support the venue that hosts the programme.
+        </p>
+      </div>
+      <div class="reveal rounded-2xl border border-slate-200 p-6" style="--reveal-delay:160ms">
+        <h3 class="font-display text-lg font-bold">Spread the word</h3>
+        <p class="mt-2 text-sm text-slate-600">
+          Follow and share
+          <a class="font-semibold text-court-700 hover:underline" href={site.facebook.match} target="_blank" rel="noopener">MATCH</a>
+          and
+          <a class="font-semibold text-court-700 hover:underline" href={site.facebook.academy} target="_blank" rel="noopener">AHTA</a>
+          on Facebook.
+        </p>
+      </div>
+    </div>
+  </Section>
+</Base>

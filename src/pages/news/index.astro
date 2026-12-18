@@ -1,0 +1,37 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Section from "../../components/Section.astro";
+import DonateBanner from "../../components/DonateBanner.astro";
+
+const posts = (await getCollection("news")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+const dateFmt = new Intl.DateTimeFormat("en-ZA", { day: "numeric", month: "long", year: "numeric" });
+---
+
+<Base title="News — What the kids are up to" description="The latest news, results and stories from the Anthony Harris Tennis Academy and MATCH Foundation.">
+  <Section eyebrow="News" title="What the kids are up to" intro="Results, stories and updates from the Academy and the MATCH Foundation.">
+    {
+      posts.length === 0 ? (
+        <p class="mt-8 text-slate-600">No news yet — check back soon.</p>
+      ) : (
+        <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {posts.map((post) => (
+            <a href={`/news/${post.id}`} class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md">
+              {post.data.image && (
+                <img src={post.data.image} alt="" class="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" />
+              )}
+              <div class="p-5">
+                <p class="text-xs font-semibold uppercase tracking-wider text-court-600">{dateFmt.format(post.data.date)}</p>
+                <h3 class="mt-2 font-display text-lg font-bold text-slate-900 group-hover:text-court-800">{post.data.title}</h3>
+                <p class="mt-2 line-clamp-3 text-sm text-slate-600">{post.data.summary}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </Section>
+  <DonateBanner />
+</Base>

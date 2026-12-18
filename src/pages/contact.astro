@@ -1,0 +1,108 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import { site } from "../data/site";
+---
+
+<Base
+  title="Contact — Anthony Harris Tennis Academy"
+  description="Contact the Anthony Harris Tennis Academy and the MATCH Development Foundation in Bantry Bay, Cape Town."
+>
+  <Section eyebrow="Contact" title="Talk to us">
+    <div class="mt-10 grid gap-12 lg:grid-cols-2">
+      <!-- Details -->
+      <div>
+        <div class="space-y-6">
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-court-600">High Performance Academy</h3>
+            <p class="mt-2">
+              <a class="text-lg font-semibold text-slate-900 hover:underline" href={`tel:${site.phone.academy.tel}`}>
+                {site.phone.academy.display}
+              </a>
+            </p>
+            <p>
+              <a class="text-lg font-semibold text-slate-900 hover:underline" href={`mailto:${site.email}`}>
+                {site.email}
+              </a>
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-court-600">MATCH Foundation</h3>
+            <p class="mt-2 text-slate-700">
+              Anthula Markovitz —
+              <a class="font-semibold text-court-700 hover:underline" href={`tel:${site.phone.anthula.tel}`}>{site.phone.anthula.display}</a>
+            </p>
+            <p class="text-slate-700">
+              Anthony Harris —
+              <a class="font-semibold text-court-700 hover:underline" href={`tel:${site.phone.anthony.tel}`}>{site.phone.anthony.display}</a>
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-court-600">Where to find us</h3>
+            <p class="mt-2 text-slate-700">
+              Sea Point Tennis Club<br />
+              {site.address.street}<br />
+              {site.address.suburb}, {site.address.city}
+            </p>
+            <a
+              href={site.address.mapsUrl}
+              target="_blank" rel="noopener"
+              class="mt-3 inline-block rounded-full border-2 border-court-700 px-5 py-2.5 text-sm font-semibold text-court-800 hover:bg-court-50"
+            >
+              Open in Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form (Netlify Forms — free tier) -->
+      <div>
+        <form
+          name="contact"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          class="rounded-2xl border border-slate-200 bg-slate-50 p-7"
+        >
+          <input type="hidden" name="form-name" value="contact" />
+          <p class="hidden">
+            <label>Don't fill this out: <input name="bot-field" /></label>
+          </p>
+
+          <h3 class="font-display text-xl font-bold">Send us a message</h3>
+          <div class="mt-5 space-y-4">
+            <div>
+              <label for="name" class="block text-sm font-medium text-slate-700">Name</label>
+              <input required type="text" id="name" name="name" class="mt-1 w-full rounded-lg border border-slate-300 px-4 py-2.5 focus:border-court-500 focus:outline-none focus:ring-2 focus:ring-court-200" />
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-medium text-slate-700">Email</label>
+              <input required type="email" id="email" name="email" class="mt-1 w-full rounded-lg border border-slate-300 px-4 py-2.5 focus:border-court-500 focus:outline-none focus:ring-2 focus:ring-court-200" />
+            </div>
+            <div>
+              <label for="topic" class="block text-sm font-medium text-slate-700">I'm interested in</label>
+              <select id="topic" name="topic" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 focus:border-court-500 focus:outline-none focus:ring-2 focus:ring-court-200">
+                <option>Donating to / sponsoring MATCH Foundation</option>
+                <option>Corporate partnership</option>
+                <option>Joining the Academy</option>
+                <option>Private lessons</option>
+                <option>Court rental / venue hire</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div>
+              <label for="message" class="block text-sm font-medium text-slate-700">Message</label>
+              <textarea required id="message" name="message" rows="4" class="mt-1 w-full rounded-lg border border-slate-300 px-4 py-2.5 focus:border-court-500 focus:outline-none focus:ring-2 focus:ring-court-200"></textarea>
+            </div>
+            <button type="submit" class="w-full rounded-full bg-court-700 px-6 py-3.5 font-bold text-white transition-colors hover:bg-court-800">
+              Send message
+            </button>
+            <p class="text-center text-xs text-slate-400">Goes straight to the Academy's inbox.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </Section>
+</Base>
