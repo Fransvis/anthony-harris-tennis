@@ -24,8 +24,16 @@ Separate from the public website (which stays free on Netlify).
 | Uptime monitor | UptimeRobot free | **R0** |
 | **Total** | | **~R0–50/mo** |
 
-More comfortable alternative: **Railway** for API + Postgres — ~$5–10/mo
-(**~R100–200**) and arguably the smoothest DX.
+## Always-warm options (no cold starts)
+
+| Option | Monthly |
+|---|---|
+| **Railway** — API + Postgres, one project | **~$5–8 (R100–160)** ← recommended |
+| Render web service | ~$7 (~R135) |
+| Fly.io 256MB always-on VM | ~$3 (~R60) |
+| Cloud Run `min-instances=1` | ~$15 (~R280) |
+
+Hybrid lean option: Neon free DB + Fly.io always-on API ≈ **R60/mo**, warm.
 
 ## Gotchas worth knowing
 
@@ -34,7 +42,8 @@ More comfortable alternative: **Railway** for API + Postgres — ~$5–10/mo
   Neon doesn't do this. If we want Supabase's free auth/admin UI anyway, be
   aware. Paid Supabase Pro is $25/mo — unnecessary.
 - **Cold starts** — scale-to-zero services sleep when idle; first request after a
-  quiet spell takes a few seconds. Fine for staff tooling, worth knowing.
+  quiet spell takes a few seconds. Solved entirely by the always-warm options
+  above for under R200/mo. (The React frontend is static — always instant.)
 - **Region**: pick EU (closest to SA, also helps POPIA hygiene).
 
 ## The honest part
